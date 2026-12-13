@@ -1,15 +1,15 @@
 # repodoctor
 
-> Audit an open source repository and generate the maintenance files it is missing: README, LICENSE, CONTRIBUTING, CODE_OF_CONDUCT, SECURITY, CHANGELOG and .gitignore.
+> Auditez un dépôt open source et générez les fichiers de maintenance qui lui manquent : README, LICENSE, CONTRIBUTING, CODE_OF_CONDUCT, SECURITY, CHANGELOG et .gitignore.
 
-Many open source projects lose contributors because the basics are missing: no license, no contribution guide, no way to report a vulnerability. **repodoctor** tells you in one command what is missing, scores your repository out of 100, and creates sensible starter files without ever overwriting yours.
+Beaucoup de projets open source perdent des contributeurs parce que l'essentiel manque : pas de licence, pas de guide de contribution, aucun moyen de signaler une faille de sécurité. **repodoctor** vous dit en une commande ce qui manque, note votre dépôt sur 100 et crée des fichiers de départ sans jamais écraser les vôtres.
 
-- Zero dependencies, a single Python file
-- Works on any repository, whatever the language
-- CI friendly: `--min-score` and `--json`
-- Safe: `init` never overwrites an existing file, and has a `--dry-run` mode
+- Aucune dépendance, un seul fichier Python
+- Fonctionne sur n'importe quel dépôt, quel que soit le langage
+- Adapté à la CI : `--min-score` et `--json`
+- Sûr : `init` n'écrase jamais un fichier existant et propose un mode `--dry-run`
 
-## Install
+## Installation
 
 ```bash
 git clone https://github.com/khalilbouriche10-ui/repodoctor.git
@@ -17,25 +17,25 @@ cd repodoctor
 python repodoctor.py --help
 ```
 
-Or install it as a command:
+Ou installez-le comme une commande :
 
 ```bash
 pip install .
 repodoctor --help
 ```
 
-Requires Python 3.8 or newer.
+Nécessite Python 3.8 ou plus récent.
 
-## Usage
+## Utilisation
 
-Audit a repository:
+Auditer un dépôt :
 
 ```bash
-repodoctor check path/to/repo
+repodoctor check chemin/vers/depot
 ```
 
 ```
-repodoctor report for /path/to/repo
+repodoctor report for /chemin/vers/depot
 
   [OK  ] README           README.md
   [OK  ] LICENSE          LICENSE
@@ -45,24 +45,24 @@ repodoctor report for /path/to/repo
 Score: 50/100
 ```
 
-Create the missing files (existing files are never touched):
+Créer les fichiers manquants (les fichiers existants ne sont jamais touchés) :
 
 ```bash
-repodoctor init path/to/repo --name "My Project" --author "Jane Doe"
-repodoctor init --dry-run          # preview only
+repodoctor init chemin/vers/depot --name "Mon Projet" --author "Prénom Nom"
+repodoctor init --dry-run          # simulation uniquement
 ```
 
-Use it in CI to keep a minimum standard:
+L'utiliser en CI pour garder un niveau minimum :
 
 ```bash
-repodoctor check . --min-score 80   # exits with code 1 below 80
-repodoctor check . --json           # machine-readable report
+repodoctor check . --min-score 80   # code de sortie 1 sous 80
+repodoctor check . --json           # rapport lisible par une machine
 ```
 
-### Scoring
+### Barème
 
-| File | Points |
-|------|--------|
+| Fichier | Points |
+|---------|--------|
 | README | 25 |
 | LICENSE | 25 |
 | CONTRIBUTING | 15 |
@@ -71,25 +71,26 @@ repodoctor check . --json           # machine-readable report
 | CHANGELOG | 10 |
 | .gitignore | 5 |
 
-repodoctor also warns when a README is very short or does not mention installation, usage or license.
+repodoctor signale aussi un README trop court ou qui ne mentionne ni l'installation, ni l'utilisation, ni la licence.
 
-## Development
+## Développement
 
 ```bash
 python -m unittest -v
 ```
 
-## Roadmap
+## Feuille de route
 
-- Issue and pull request templates
-- Detect outdated badges and broken links in the README
-- GitHub Action wrapper
-- More license choices (Apache-2.0, GPL-3.0)
+- Modèles d'issues et de pull requests
+- Détection des badges obsolètes et des liens cassés dans le README
+- GitHub Action
+- Plus de choix de licences (Apache-2.0, GPL-3.0)
+- Rapports et fichiers générés en français
 
-## Contributing
+## Contribuer
 
-Contributions are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) first.
+Les contributions sont les bienvenues. Lisez d'abord [CONTRIBUTING.md](CONTRIBUTING.md).
 
-## License
+## Licence
 
 [MIT](LICENSE)

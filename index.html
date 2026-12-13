@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="en">
+<html lang="fr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>repodoctor - maintenance docs for open source</title>
-<meta name="description" content="Audit an open source repository and generate the missing README, LICENSE, CONTRIBUTING, CODE_OF_CONDUCT, SECURITY and CHANGELOG.">
+<title>repodoctor - documentation de maintenance pour l'open source</title>
+<meta name="description" content="Auditez un dépôt open source et générez les fichiers manquants : README, LICENSE, CONTRIBUTING, CODE_OF_CONDUCT, SECURITY et CHANGELOG.">
 <style>
   :root { --bg:#ffffff; --fg:#1f2328; --muted:#59636e; --accent:#0969da; --card:#f6f8fa; --border:#d1d9e0; }
   @media (prefers-color-scheme: dark) {
@@ -17,7 +17,7 @@
   h1 { font-size: 2.4rem; margin: 0 0 8px; }
   .tag { color: var(--muted); font-size: 1.15rem; margin: 0 0 28px; }
   .btn { display:inline-block; padding:10px 18px; border-radius:8px; background:var(--accent);
-         color:#fff; text-decoration:none; font-weight:600; margin-right:10px; }
+         color:#fff; text-decoration:none; font-weight:600; margin:0 10px 10px 0; }
   .btn.alt { background:transparent; color:var(--accent); border:1px solid var(--border); }
   pre { background:var(--card); border:1px solid var(--border); border-radius:8px;
         padding:14px; overflow-x:auto; font-size:.9rem; }
@@ -32,26 +32,26 @@
 <body>
 <main>
   <h1>repodoctor</h1>
-  <p class="tag">Audit your open source repository and generate the maintenance files it is missing.</p>
+  <p class="tag">Auditez votre dépôt open source et générez les fichiers de maintenance qui lui manquent.</p>
   <p>
-    <a class="btn" href="https://github.com/khalilbouriche10-ui/repodoctor">View on GitHub</a>
-    <a class="btn alt" href="https://github.com/khalilbouriche10-ui/repodoctor#usage">Documentation</a>
+    <a class="btn" href="https://github.com/khalilbouriche10-ui/repodoctor">Voir sur GitHub</a>
+    <a class="btn alt" href="https://github.com/khalilbouriche10-ui/repodoctor#utilisation">Documentation</a>
   </p>
 
   <div class="grid">
-    <div class="card"><h3>Score your repo</h3><p>One command, a clear report out of 100.</p></div>
-    <div class="card"><h3>Generate the basics</h3><p>README, LICENSE, CONTRIBUTING, CODE_OF_CONDUCT, SECURITY, CHANGELOG.</p></div>
-    <div class="card"><h3>Safe by design</h3><p>Never overwrites your files. Dry-run mode included.</p></div>
-    <div class="card"><h3>CI friendly</h3><p>Fail a build under a minimum score, or export JSON.</p></div>
+    <div class="card"><h3>Notez votre dépôt</h3><p>Une seule commande, un rapport clair sur 100.</p></div>
+    <div class="card"><h3>Générez l'essentiel</h3><p>README, LICENSE, CONTRIBUTING, CODE_OF_CONDUCT, SECURITY, CHANGELOG.</p></div>
+    <div class="card"><h3>Sûr par conception</h3><p>N'écrase jamais vos fichiers. Mode simulation inclus.</p></div>
+    <div class="card"><h3>Prêt pour la CI</h3><p>Faites échouer un build sous un score minimum, ou exportez en JSON.</p></div>
   </div>
 
-  <h2>Quick start</h2>
+  <h2>Démarrage rapide</h2>
   <pre>git clone https://github.com/khalilbouriche10-ui/repodoctor.git
 cd repodoctor
-python repodoctor.py check path/to/your/repo
-python repodoctor.py init path/to/your/repo --name "My Project" --author "Your Name"</pre>
+python repodoctor.py check chemin/vers/votre/depot
+python repodoctor.py init chemin/vers/votre/depot --name "Mon Projet" --author "Votre Nom"</pre>
 
-  <footer>MIT licensed. Zero dependencies. Python 3.8+.</footer>
+  <footer>Licence MIT. Aucune dépendance. Python 3.8+.</footer>
 </main>
 </body>
 </html>
